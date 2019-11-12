@@ -34,6 +34,8 @@ I don't yet have a detailed understanding of how cohort definitions are represen
 
 As a result of my incomplete understanding, I don't have a good idea of how CQL libraries should map to OHDSI cohort entry and exit events. Hopefully once I have better knowledge of the Circe conceptual model (see disclaimer), I'll have some ideas on this.
 
+**EDIT:** Another important question that just came to mind is how we map the data model specified in the library to the OMOP data model. Which data models do we want to support?
+
 ## Resources
 
 - [Circe docs](https://www.ohdsi.org/web/wiki/doku.php?id=documentation:software:circe)
