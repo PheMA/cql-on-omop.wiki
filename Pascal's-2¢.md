@@ -18,7 +18,7 @@ A more complicated, and also more common in the Java/ANTLR world, is to build a 
 
 Initially, we implemented the translator as an application with a static `main` function. This absolutely made sense at the time, but introduced some complexities when trying to use the translator as a library in PhEx. In my opinion, we should build the translator as a library that can be used as a regular Maven dependency, with a well-designed modular API. I've done some refactoring in this direction, but I think it would be good to decide on who we want the library consumers to be, and what we want our public API to look like in the short and medium term.
 
-That said, I still think it makes sense to have static `main` function to enable running the translator as a cli application. The main function should just make use of the library, and the library shouldn't make any assumptions about how or where it is running (e.g. shouldn't assume a static context).
+That said, I still think it makes sense to have static `main` function to enable running the translator as a cli application. The `main` function should just make use of the library, and the library shouldn't make any assumptions about how or where it is running (e.g. shouldn't assume a static context).
 
 ### Serialization
 
