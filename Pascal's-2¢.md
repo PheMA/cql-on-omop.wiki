@@ -8,6 +8,24 @@ I think about this project as a language application<sup>1</sup> for the CQL lan
 
 We have the benefit of using pieces of the CQL implementation, so we don't need to generate a parser or design an AST, because we can already use the CQFramework libraries for that. We have tools to parse high level CQL code, and there is already a specification for the AST (ELM).
 
+### High Level Design
+
+Essentially, all we need to do is recursively walk the AST (ELM) and translate each node into the corresponding Circe criteria where possible. This is a significant over simplification, as there isn't a one to one mapping between the ELM and Circe. We will inevitably need to do some AST tree pattern matching, because subtrees of the ELM likely make to a since Circe construct. While we are walking the tree, we will probably also need to keep a global `Environment` to keep track of symbols and other global (and potentially also scoped) information.
+
+A more complicated, and also more common in the Java/ANTLR work is to build a visitor to use for tree walking. We could consider this approach, but since our pipeline of operations on the AST is quite short this might be an overkill. However, one possible benefit of this approach is that we can use ANTLR to generate some of this code for us.
+
+### Library vs Application
+
+Initially, we implemented the translator as an application with a static `main` function. The absolutely made sense at the time, but introduced some complexities when trying to use translator as a library in [PhEx](https://github.com/PheMA/phex). In my opinion, we should build the translate as library that can be used as a regular Maven dependency, we a well-designed, modular API. I've done some refactoring in this direction, but I think it would be good to decide on who we want the library consumers to be, and what we want our public API to look like in the short and medium term.
+
+That said, I still think it makes sense to have static `main` function to enable running the translator as cli application. The main function should just make use of the library, and the library shouldn't make any assumptions about how and where it is running (e.g. shouldn't assume a static context).
+
+### Serialization
+
+At the moment we are manually constructing JSON strings using Java `String` functions in several places. This is error prone, difficult to maintain, and makes working with Circe objects more difficult than necessary. In my opinion, we should use existing libraries like Jackson to do serialization and the boundaries of our library. In fact, the Circe domain object already have Jackson annotation (e.g. [`Observation`](https://github.com/OHDSI/circe-be/blob/2096436461c8bc1fcaf4b9535886abf68efa16f0/src/main/java/org/ohdsi/circe/cohortdefinition/Observation.java)).
+
+Unfortunately, it seems that the OHDSI WebAPI expects stringyfied JSON payloads in some instances, but this is still possible to implement using Jackson [custom serialization](https://stackoverflow.com/a/12046979).
+
 ## Resources
 
 - [Circe docs](https://www.ohdsi.org/web/wiki/doku.php?id=documentation:software:circe)
