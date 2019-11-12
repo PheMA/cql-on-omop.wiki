@@ -10,7 +10,7 @@ We have the benefit of using pieces of the CQL implementation, so we don't need 
 
 ### High Level Design
 
-Essentially, all we need to do is recursively walk the AST (ELM) and translate each node into the corresponding Circe criteria where possible. This is a significant over simplification, as there isn't a one to one mapping between the ELM and Circe. We will inevitably need to do some AST pattern matching, because multi-node subtrees of the ELM likely map to a since Circe construct. While we are walking the tree, we will probably also need to keep a global `Environment` to keep track of symbols and other global (and potentially also scoped) information.
+Essentially, all we need to do is recursively walk the AST (ELM) and translate each node into the corresponding Circe criteria where possible. This is a significant over simplification, as there isn't a one to one mapping between the ELM and Circe. We will inevitably need to do some AST pattern matching, because multi-node subtrees of the ELM likely map to a single Circe construct. While we are walking the tree, we will probably also need to keep a global `Environment` to keep track of symbols and other global (and potentially also scoped) information.
 
 A more complicated, and also more common in the Java/ANTLR world, is to build a _visitor_ to use for tree walking. We could consider this approach, but since our pipeline of operations on the AST is quite short, this might be an overkill. However, one possible benefit of this approach is that we can use ANTLR to generate some of this code for us.
 
