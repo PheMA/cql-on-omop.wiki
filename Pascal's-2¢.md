@@ -1,4 +1,4 @@
-These are just some unorganized thoughts I had while working on the fringes of the codebase doing minor refactors.
+These are just some unorganized thoughts I had while working on the fringes of the codebase doing minor refactoring.
 
 ## Perspective
 
@@ -26,6 +26,10 @@ At the moment we are manually constructing JSON strings using Java `String` func
 
 Unfortunately, it seems that the OHDSI WebAPI expects stringyfied JSON payloads in some instances, but this is still possible to implement using Jackson [custom serialization](https://stackoverflow.com/a/12046979).
 
+## Disclaimer
+
+I don't yet have a detailed understanding of how cohort definitions are represented in OHDSI. Specifically, I have not finished reading the book chapter yet<sup>3</sup>. Therefore, there is a chance that everything I said above could be totally invalid. If so, my apologies.
+
 ## Resources
 
 - [Circe docs](https://www.ohdsi.org/web/wiki/doku.php?id=documentation:software:circe)
@@ -38,3 +42,4 @@ Unfortunately, it seems that the OHDSI WebAPI expects stringyfied JSON payloads 
 
 1. [Terrence Parr, Language Implementation Patterns](https://pragprog.com/book/tpdsl/language-implementation-patterns)
 2. [OHDSI Circe GitHub](https://github.com/OHDSI/circe-be)
+3. [OHDSI Book chapter on Defining Cohorts](https://ohdsi.github.io/TheBookOfOhdsi/Cohorts.html)
