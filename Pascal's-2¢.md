@@ -6,7 +6,7 @@ I think about this project as a language application<sup>1</sup> for the CQL lan
 
 ## Implementation Thoughts
 
-We have the benefit of using pieces of the CQL implementation, so we don't need to generate a parser or design an AST, because we can already use the CQFramework libraries for that. We have tools to parse high level CQL code, and there is already a specification for the AST (ELM).
+We have the benefit of using pieces of the CQL implementation, so we don't need to generate a parser or design an AST, because we can already use the CQFramework libraries for that. We have tools to parse high level CQL code, and there is already a specification for the AST (ELM). We also have access to the Circe library, which provides domain objects for representing OHDSI cohort criteria.
 
 ### High Level Design
 
@@ -29,6 +29,10 @@ Unfortunately, it seems that the OHDSI WebAPI expects stringyfied JSON payloads 
 ## Disclaimer
 
 I don't yet have a detailed understanding of how cohort definitions are represented in OHDSI. Specifically, I have not finished reading the book chapter yet<sup>3</sup>. Therefore, there is a chance that everything I said above could be totally invalid. If so, my apologies.
+
+### Questions
+
+As a result of my incomplete understanding, I don't have a good idea of how CQL libraries map to OHDSI cohort entry and exit events. Hopefully once I have better knowledge of the Circe conceptual model (see disclaimer), I'll have some more ideas on this.
 
 ## Resources
 
