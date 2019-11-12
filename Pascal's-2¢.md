@@ -28,7 +28,7 @@ Unfortunately, it seems that the OHDSI WebAPI expects stringified JSON payloads 
 
 ## Disclaimer
 
-I don't yet have a detailed understanding of how cohort definitions are represented in Circe. Specifically, I have not finished reading the book chapter yet<sup>3</sup> and I haven't looked at the code<sup>2</sup> in detail yet. Therefore, there is a chance that everything I said above could be totally invalid. If so, my apologies.
+I don't yet have a detailed understanding of how cohort definitions are represented in Circe. Specifically, I have not finished reading the book chapter<sup>3</sup> yet and I haven't looked at the code<sup>2</sup> in detail yet. Therefore, there is a chance that everything I said above could be totally invalid. If so, my apologies.
 
 ### Questions
 
